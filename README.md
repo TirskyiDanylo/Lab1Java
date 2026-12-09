@@ -21,6 +21,8 @@ cd hardtask
 javac -encoding UTF-8 -d bin src/*.java
 java -cp bin HotReloadApp module
 ```
+Програму можна запускати і з кореня репозиторію (`java -cp hardtask/bin HotReloadApp`) — каталог `hardtask/module` буде знайдено автоматично.
+
 Після запуску змініть рядок у `module/TestModule.java` і збережіть файл — програма сама перекомпілює клас і виведе нове повідомлення.
 
 ## Структура

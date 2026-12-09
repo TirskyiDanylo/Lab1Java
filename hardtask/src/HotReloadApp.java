@@ -18,7 +18,16 @@ public class HotReloadApp {
 
     public static void main(String[] args) throws Exception {
         Path sourceDir = Paths.get(args.length > 0 ? args[0] : "module");
+        // запуск з кореня репозиторію (типово для IDE) — шукаємо hardtask/module
+        if (args.length == 0 && !Files.isDirectory(sourceDir)) {
+            sourceDir = Paths.get("hardtask", "module");
+        }
         Path sourceFile = sourceDir.resolve(CLASS_NAME + ".java");
+        if (!Files.isRegularFile(sourceFile)) {
+            System.err.println("Файл не знайдено: " + sourceFile.toAbsolutePath());
+            System.err.println("Вкажіть каталог з TestModule.java: java HotReloadApp <каталог>");
+            return;
+        }
         Path classesDir = sourceDir.resolve("out");
         Files.createDirectories(classesDir);
 
